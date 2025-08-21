@@ -597,3 +597,108 @@ header{
     }
 }
 
+//_______________________Subscribe_______________________
+
+.subscribe{
+    background-color: #F2F4F8;
+    padding: 80px 0;
+    .row{
+        @include flex(space-between, center);
+        .text{
+            h1{
+                @include font(42px, 700);
+                color: var(--black1);
+                padding-bottom: 12px;
+            }
+            p{
+                @include font(18px, 400);
+                color: var(--black1);
+                line-height: 140%;
+            }
+        }
+        .form{
+            @include flex(space-between, center);
+            gap: 16px;
+            input{
+                width: 100%;
+                @include font(18px, 400);
+                color: var(--darkgrey);
+                padding: 16px;
+                outline: none;
+                background-color: transparent;
+                border: 1px solid var(--darkgrey);
+            }
+            button{
+                @include font(20px, 500);
+                color: var(--white);
+                background-color: var(--darkgrey);
+                padding: 16px;
+                outline: none;
+                border: none;
+                &:hover{
+                    background-color: var(--darkgrey-hover);
+                    cursor: pointer;
+                    transition: 0.3s;
+                }
+            }
+        }
+    }
+}
+
+
+//_______________________media Subscribe_______________________
+@media (max-width:900px){
+    .subscribe{
+        .row{
+            flex-direction: column;
+            gap: 40px;
+            .text{
+                text-align: center;
+            }
+        }
+    }
+}
+
+//______________________footer__________________________
+
+footer{
+    padding: 24px 0 48px 0;
+    background-color: var(--darkgrey);
+    .row-top{
+        @include flex(space-between, center);
+        padding-bottom: 48px;
+        .nav-bar ul{
+            @include flex(space-between, center);
+            gap: 16px;
+            li a{
+                padding: 12px 8px;
+                @include font(16px, 500);
+                color: var(--white);
+            }
+        }
+        .icons ul{
+            @include flex(space-between, center);
+            gap: 16px;
+        }
+    }
+    .row-bottom{
+        p{
+            @include font(14px, 400);
+            color: var(--white);
+            text-align: center;
+        }
+    }
+}
+
+//______________________media footer__________________________
+@media (max-width:700px){
+    footer{
+        .row-top{
+            flex-direction: column;
+            gap: 40px;
+            .nav-bar ul{
+                gap: 0;
+            }
+        }
+    }
+}

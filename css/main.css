@@ -617,5 +617,110 @@ header .row .menu-res {
     padding: 16px 18px !important;
   }
 }
+.subscribe {
+  background-color: #F2F4F8;
+  padding: 80px 0;
+}
+.subscribe .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.subscribe .row .text h1 {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--black1);
+  padding-bottom: 12px;
+}
+.subscribe .row .text p {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--black1);
+  line-height: 140%;
+}
+.subscribe .row .form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.subscribe .row .form input {
+  width: 100%;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--darkgrey);
+  padding: 16px;
+  outline: none;
+  background-color: transparent;
+  border: 1px solid var(--darkgrey);
+}
+.subscribe .row .form button {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--white);
+  background-color: var(--darkgrey);
+  padding: 16px;
+  outline: none;
+  border: none;
+}
+.subscribe .row .form button:hover {
+  background-color: var(--darkgrey-hover);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+@media (max-width: 900px) {
+  .subscribe .row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .subscribe .row .text {
+    text-align: center;
+  }
+}
+footer {
+  padding: 24px 0 48px 0;
+  background-color: var(--darkgrey);
+}
+footer .row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 48px;
+}
+footer .row-top .nav-bar ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+footer .row-top .nav-bar ul li a {
+  padding: 12px 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+}
+footer .row-top .icons ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+footer .row-bottom p {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--white);
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  footer .row-top {
+    flex-direction: column;
+    gap: 40px;
+  }
+  footer .row-top .nav-bar ul {
+    gap: 0;
+  }
+}
 
 /*# sourceMappingURL=main.css.map */
