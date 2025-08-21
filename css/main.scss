@@ -1,0 +1,599 @@
+@use "_colors.scss";
+@use "_fonts.scss";
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+}
+
+.container{
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1,h2,h3,h4,h5,h6,a,p,input,span,label,div,ul,li,button{
+    font-family: roboto;
+}
+
+
+
+//mixin for flex
+@mixin flex($justify-content , $align-items){
+    display: flex;
+    justify-content: $justify-content;
+    align-items: $align-items;
+}
+
+// mixin for font
+@mixin font($font-size , $font-weight){
+    font-size:$font-size ;
+    font-weight: $font-weight;
+}
+
+
+// ___________________________header______________________
+
+header{
+    border-bottom: 1px solid #DDE1E6;
+    .row{
+        @include flex(space-between, center);
+        padding: 16px 0;
+        .nav-bar{
+             ul{
+                @include flex(space-between, center);
+                gap: 16px;
+                 li {
+                    a{
+                        @include flex(space-between, center);
+                        @include font(16px, 500);
+                        color: var(--lightgrey);
+                        line-height: 100%;
+                        padding: 0 8px;
+                    }
+                }
+                .active{
+                    a{
+                        color: var(--darkgrey);
+                    }
+                }
+            }
+        }
+        .sign{
+            @include flex(space-between, center);
+            gap: 16px;
+            .logIn{
+                @include font(16px, 500);
+                padding: 16px 28px;
+                color: var(--darkgrey);
+                background-color: transparent;
+                border: 2px solid var(--darkgrey);
+                &:hover{
+                    background-color: var(--darkgrey);
+                    color: var(--white);
+                    transition: 0.2s;
+                }
+            }
+            .signUp{
+                @include font(16px, 500);
+                padding: 16px 28px;
+                color: var(--white);
+                background-color: var(--darkgrey);
+                border: 2px solid var(--darkgrey);
+                &:hover{
+                    background-color: var(--darkgrey-hover);
+                    border-color: var(--darkgrey-hover);
+                    color: var(--white);
+                    transition: 0.2s;
+                }
+            }
+           
+        }
+        .menu-res{
+            display: none;
+        }
+    }
+}
+
+// ______________________media header_____________________
+
+@media (max-width:750px){
+    header{
+        .row{
+            .nav-bar{
+                display: none;
+            }
+            .menu-res{
+                display: block;
+            }
+            
+            .sign{
+                display: none;
+            }
+        }
+    }
+}
+
+//______________________hero___________________________
+
+.hero{
+    padding-top: 32px;
+    .row{
+        @include flex(space-between, center);
+        .content{
+            width: 55%;
+            .text{
+                h1{
+                    @include font(54px, 700);
+                    color: var(--black1);
+                    line-height: 110%;
+                }
+                p{
+                    @include font(18px, 400);
+                    color: var(--black1);
+                    line-height: 140%;
+                    padding-top: 24px;
+                }
+            }
+            .btn-group{
+                @include flex(start, center);
+                padding-top: 56px;
+                .buy{
+                    @include font(20px, 500);
+                    padding: 16px 72px;
+                    background-color: var(--darkgrey);
+                    color: var(--white);
+                    outline: none;
+                    border: none;
+                    &:hover{
+                    background-color: var(--darkgrey-hover);
+                    color: var(--white);
+                    transition: 0.2s;
+                    cursor: pointer;
+                    }
+                }
+                .rent{
+                    @include font(20px, 500);
+                    padding: 16px 68px;
+                    color: rgba(11, 11, 11, 0.70);
+                    outline: none;
+                    border: none;
+                    &:hover{
+                    background-color: var(--grey-hover);
+                    transition: 0.2s;
+                    cursor: pointer;
+                    }
+                }
+                
+            }
+        }
+
+        .img{
+            width: 45%;
+            img{
+                width: 100%;
+            }
+        }
+        
+    }
+}
+
+// ____________________media hero_________________________
+
+@media (max-width:750px){
+    .hero{
+        .row{
+            flex-direction: column;
+            gap: 30px;
+            .content{
+                width: 100%;
+                text-align: center;
+                .btn-group{
+                    justify-content: center;
+                    
+                }
+            }
+            .img{
+                width: 100%;
+            }
+        }
+    }
+}
+@media(max-width:390px){
+    .hero{
+        .row{
+            .content{
+                .btn-group{
+                    flex-direction: column;
+                    gap: 15px;
+                }
+            }
+            
+        }
+    }
+}
+
+
+//_______________________About Us____________________________
+.aboutUs{
+    padding: 80px 0;
+    h1{
+        @include font(42px, 700);
+        color: var(--black1);
+        text-align: center;
+        line-height: 110%;
+        padding-bottom: 20px;
+    }
+    p{
+        @include font(18px, 400);
+        color: var(--black1);
+        text-align: center;
+        line-height: 140%;
+    }
+    .row{
+        @include flex(space-between, center);
+        gap: 24px;
+        padding-top: 32px;
+        .item{
+            width: 25%;
+            @include flex(start, center);
+            gap: 16px;
+            border: 1px solid #DDE1E6;
+            padding: 16px;
+            .icon{
+                background-color: var(--grey-hover);
+                padding: 12px;
+                svg{
+                    margin-bottom: -4px;
+                }
+            }
+            .text{
+                h3{
+                    @include font(24px, 700);
+                    line-height: 110%;
+                    color: var(--black1);
+                }
+                h5{
+                    @include font(16px, 400);
+                    line-height: 110%;
+                    color: var(--grey2);
+                }
+            }
+        }
+    }
+}
+
+//____________________media aboutus_____________________
+
+@media (max-width:770px){
+    .aboutUs{
+        .row{
+            flex-wrap: wrap;
+            .item{
+                width: calc(33.3% - 16px)
+            }
+        }
+    }
+}
+
+@media (max-width:600px){
+    .aboutUs{
+        .row{
+            flex-wrap: wrap;
+            .item{
+                width: calc(50% - 16px)
+            }
+        }
+    }
+}
+
+@media (max-width:420px){
+    .aboutUs{
+        .row{
+            flex-wrap: wrap;
+            .item{
+                width:100%;
+            }
+        }
+    }
+}
+
+//_______________________Success Partners_______________
+
+.success{
+    background-color: var(--grey3);
+    padding-top: 80px;
+    .container{
+        >h1{
+            @include font(20px, 700);
+            line-height: 100%;
+            text-transform: uppercase;
+            color: var(--black2);
+            text-align: center;
+            padding-bottom: 8px;
+        }
+        >p{
+            @include font(42px, 700);
+            line-height: 110%;
+            color: var(--black2);
+            text-align: center;
+        }
+        .row{
+            padding: 32px 0;
+            @include flex(space-between, center);
+            gap: 16px;
+            .item{
+                @include flex(space-between, center);
+                flex-direction: column;
+                gap: 16px;
+                padding: 24px;
+                background-color: var(--white);
+                width: 33.3%;
+                .heading{
+                    @include flex(center, center);
+                    gap: 8px;
+                    h3{
+                        @include font(24px, 700);
+                        color: var(--darkgrey);
+                        line-height: 110%;
+                    }
+                }
+                >p{
+                    @include font(18px, 400);
+                    line-height: 140%;
+                    color: var(--black1);
+                    text-align: center;
+                }
+                .profile{
+                    @include flex(center, center);
+                    flex-direction: column;
+                    h5{
+                        @include font(24px, 700);
+                        color: var(--black1);
+                        padding-top: 16px;
+
+                    }
+                    h6{
+                        @include font(18px, 400);
+                        color: var(--black1);
+                        
+                    }
+                }
+            }
+        }
+    }
+}
+
+//_______________________media Success Partners_______________
+
+@media (max-width:750px){
+    .success{
+        .row{
+            flex-wrap: wrap;
+            .item{
+                width: calc(50% - 16px) !important;
+            }
+        }
+    }
+}
+
+@media (max-width:500px){
+    .success{
+        .row{
+            flex-wrap: wrap;
+            .item{
+                width: 100% !important;
+            }
+        }
+    }
+}
+
+//  _______________________UNITS_______________
+.units{
+    .heading{
+        @include flex(space-between, center);
+        padding: 32px 0;
+        h1{
+            @include font(32px, 700);
+            color: var(--darkgrey);
+        }
+        a{
+            @include flex(space-between, center);
+            @include font(16px, 400);
+            gap: 4px;
+            color: var(--darkgrey);
+        }
+    }
+
+    .row{
+        @include flex(space-between, center);
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 38px;
+        .item{
+            width: calc(25% - 16px);
+            img{
+                width: 100%;
+            }
+            h1{
+                @include font(20px, 700);
+                color: var(--black);
+                line-height: 110%;
+                padding-top: 16px;
+            }
+            p{
+                @include font(14px, 400);
+                color: var(--black);
+                line-height: 110%;
+                padding-top: 8px;
+            }
+            .price{
+                padding: 24px 0;
+                @include flex(space-between, center);
+                h3{
+                    @include font(20px, 700);
+                    color: var(--darkgrey);
+                }
+                h4{
+                    @include font(18px, 400);
+                    color: var(--black);
+                    span{
+                        color: #BEBFBF;
+                    }
+                }
+            }
+            .buy{
+                width: 100%;
+                text-align: center;
+                border: 1px solid var(--darkgrey);
+                @include font(18px, 700);
+                color: var(--darkgrey);
+                padding: 16px 10px;
+                background-color: transparent;
+                &:hover{
+                    background-color: var(--darkgrey-hover);
+                    color: var(--white);
+                    cursor: pointer;
+                    transition: 0.3s;
+                }
+            }
+
+            .buy-bold{
+                width: 100%;
+                text-align: center;
+                border: 1px solid var(--darkgrey);
+                @include font(18px, 700);
+                color: var(--white);
+                padding: 16px 10px;
+                background-color: var(--darkgrey);
+                &:hover{
+                    background-color: var(--darkgrey-hover);
+                    color: var(--white);
+                    cursor: pointer;
+                    transition: 0.3s;
+                }
+            }
+
+            .rent{
+                width: 100%;
+                text-align: center;
+                border: 1px solid var(--darkgrey);
+                @include font(18px, 700);
+                color: var(--darkgrey);
+                padding: 16px 10px;
+                background-color: transparent;
+                &:hover{
+                    background-color: var(--darkgrey-hover);
+                    color: var(--white);
+                    transition: 0.3s;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}
+
+//  _______________________media UNITS_______________
+
+@media (max-width:900px){
+    .units{
+        .row{
+            justify-content: normal;
+            .item{
+                width: calc(33.3% - 16px) !important;
+            }
+        }
+    }
+}
+
+@media (max-width:750px){
+    .units{
+        .row{
+            justify-content: space-between;
+            .item{
+                width: calc(50% - 16px) !important;
+            }
+        }
+        
+    }
+}
+
+@media (max-width:580px){
+    .units{
+        .row{
+            justify-content: space-between;
+            .item{
+                width: 100% !important;
+            }
+        }
+        
+    }
+}
+
+// _______________________Contact Us____________________ 
+
+.contact{
+    padding:32px 0;
+    h1{
+        @include font(32px, 700);
+        color: var(--black2);
+        text-transform: uppercase;
+        padding-bottom: 8px;
+    }
+    p{
+        @include font(20px, 400);
+        color: var(--black1);
+        
+    }
+    .anc-group{
+        @include flex(start, center);
+        gap: 16px;
+        padding-top: 32px;
+        .contactUs{
+            @include font(20px , 500);
+            color: var(--white);
+            background-color: var(--darkgrey);
+            padding: 16px 32px;
+            border: 2px solid var(--darkgrey);
+            &:hover{
+                background-color: var(--darkgrey-hover);
+                border-color: var(--darkgrey-hover);
+                transition: 0.3s;
+            }
+
+        }
+
+        .more{
+            @include font(20px , 500);
+            color: var(--darkgrey);
+            background-color: var(--white);
+            padding: 16px 32px;
+            border: 2px solid var(--darkgrey);
+            &:hover{
+                background-color: var(--darkgrey-hover);
+                border-color: var(--darkgrey-hover);
+                color: var(--white);
+                transition: 0.3s;
+            }
+        }
+    }
+}
+
+// _______________________media Contact Us____________________ 
+@media (max-width:500px){
+    .contact{
+        h1,p,a{
+            text-align: center;
+        }
+        .anc-group{
+            justify-content: center;
+            a{
+                padding: 16px 18px !important;
+            }
+        }
+    }
+}
+
