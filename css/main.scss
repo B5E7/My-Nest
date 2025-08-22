@@ -42,11 +42,15 @@ header{
     .row{
         @include flex(space-between, center);
         padding: 16px 0;
+        .logo{
+            width: 25%;
+        }
         .nav-bar{
-             ul{
-                @include flex(space-between, center);
+            width: 50%;
+             >ul{
+                @include flex(center, center);
                 gap: 16px;
-                 li {
+                >li {
                     a{
                         @include flex(space-between, center);
                         @include font(16px, 500);
@@ -60,10 +64,65 @@ header{
                         color: var(--darkgrey);
                     }
                 }
+                .drop-down{
+                    position: relative;
+                    &:hover{
+                        .menu{
+                            visibility: visible;
+                            transition: 0.5s;
+                        }
+                         
+                    }
+                    .menu{
+                        background-color: var(--white);
+                        box-shadow: 2px 0 10px 0 rgba(0, 0, 0, 0.25);
+                        border-radius: 8px;
+                        position: absolute;
+                        z-index: 3;
+                        visibility: hidden;
+                        :not(:last-of-type){
+                            border-bottom: 1px solid #DEDEDE;
+                        }
+                        
+                        li{
+                            width: 135px;
+                            position: relative;
+                            z-index: 2;
+                            padding: 10px;
+                            cursor: pointer;
+                            ::before{
+                                content: " ";
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                z-index: -1;
+                                width: 0;
+                                height: 100%;
+                                background-color: var(--grey3);
+                                visibility: hidden;
+                            }
+                            span{
+                                @include font(11px, 400);
+                                line-height: 100%;
+                                color: var(--black);
+                            }
+                            &:hover{
+                                ::before{
+                                    visibility: visible;
+                                    width: 100%;
+                                    transition: 0.5s;
+                                }
+                            }
+
+                        }
+                    }
+                }
+
             }
         }
         .sign{
-            @include flex(space-between, center);
+            width: 25%;
+            @include flex(flex-end, center);
             gap: 16px;
             .logIn{
                 @include font(16px, 500);
@@ -100,7 +159,26 @@ header{
 
 // ______________________media header_____________________
 
-@media (max-width:750px){
+@media (max-width:1000px){
+    header{
+        .row{
+            .nav-bar{
+                width: fit-content;
+                ul{
+                    justify-content: flex-start;
+                }
+            }
+            .logo{
+                width: fit-content;
+            }
+            .sign{
+                width: fit-content;
+            }
+        }
+    }
+}
+
+@media (max-width:761px){
     header{
         .row{
             .nav-bar{

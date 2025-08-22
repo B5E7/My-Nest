@@ -94,13 +94,19 @@ header .row {
   align-items: center;
   padding: 16px 0;
 }
-header .row .nav-bar ul {
+header .row .logo {
+  width: 25%;
+}
+header .row .nav-bar {
+  width: 50%;
+}
+header .row .nav-bar > ul {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   gap: 16px;
 }
-header .row .nav-bar ul li a {
+header .row .nav-bar > ul > li a {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -110,12 +116,60 @@ header .row .nav-bar ul li a {
   line-height: 100%;
   padding: 0 8px;
 }
-header .row .nav-bar ul .active a {
+header .row .nav-bar > ul .active a {
   color: var(--darkgrey);
 }
+header .row .nav-bar > ul .drop-down {
+  position: relative;
+}
+header .row .nav-bar > ul .drop-down:hover .menu {
+  visibility: visible;
+  transition: 0.5s;
+}
+header .row .nav-bar > ul .drop-down .menu {
+  background-color: var(--white);
+  box-shadow: 2px 0 10px 0 rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  position: absolute;
+  z-index: 3;
+  visibility: hidden;
+}
+header .row .nav-bar > ul .drop-down .menu :not(:last-of-type) {
+  border-bottom: 1px solid #DEDEDE;
+}
+header .row .nav-bar > ul .drop-down .menu li {
+  width: 135px;
+  position: relative;
+  z-index: 2;
+  padding: 10px;
+  cursor: pointer;
+}
+header .row .nav-bar > ul .drop-down .menu li ::before {
+  content: " ";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 0;
+  height: 100%;
+  background-color: var(--grey3);
+  visibility: hidden;
+}
+header .row .nav-bar > ul .drop-down .menu li span {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 100%;
+  color: var(--black);
+}
+header .row .nav-bar > ul .drop-down .menu li:hover ::before {
+  visibility: visible;
+  width: 100%;
+  transition: 0.5s;
+}
 header .row .sign {
+  width: 25%;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 16px;
 }
@@ -150,7 +204,21 @@ header .row .menu-res {
   display: none;
 }
 
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
+  header .row .nav-bar {
+    width: fit-content;
+  }
+  header .row .nav-bar ul {
+    justify-content: flex-start;
+  }
+  header .row .logo {
+    width: fit-content;
+  }
+  header .row .sign {
+    width: fit-content;
+  }
+}
+@media (max-width: 761px) {
   header .row .nav-bar {
     display: none;
   }
