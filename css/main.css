@@ -122,9 +122,13 @@ header .row .nav-bar > ul .active a {
 header .row .nav-bar > ul .drop-down {
   position: relative;
 }
+header .row .nav-bar > ul .drop-down:hover {
+  transition: 1s;
+}
 header .row .nav-bar > ul .drop-down:hover .menu {
   visibility: visible;
   transition: 0.5s;
+  opacity: 100%;
 }
 header .row .nav-bar > ul .drop-down .menu {
   background-color: var(--white);
@@ -133,6 +137,7 @@ header .row .nav-bar > ul .drop-down .menu {
   position: absolute;
   z-index: 3;
   visibility: hidden;
+  opacity: 0;
 }
 header .row .nav-bar > ul .drop-down .menu :not(:last-of-type) {
   border-bottom: 1px solid #DEDEDE;

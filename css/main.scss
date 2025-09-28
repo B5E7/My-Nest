@@ -67,9 +67,11 @@ header{
                 .drop-down{
                     position: relative;
                     &:hover{
+                        transition: 1s;
                         .menu{
                             visibility: visible;
                             transition: 0.5s;
+                            opacity: 100%;
                         }
                          
                     }
@@ -80,6 +82,7 @@ header{
                         position: absolute;
                         z-index: 3;
                         visibility: hidden;
+                        opacity: 0;
                         :not(:last-of-type){
                             border-bottom: 1px solid #DEDEDE;
                         }
